@@ -138,7 +138,7 @@ class PlayerController(context: Context, file: File) {
     fun toggle() { if (player.isPlaying) player.pause() else player.play() }
     fun seekTo(ms: Long) { player.seekTo(ms); positionMs = ms }
     fun playFrom(ms: Long) { seekTo(ms); player.play() }
-    fun setSpeed(s: Float) { speed = s; player.playbackParameters = PlaybackParameters(s) }
+    fun changeSpeed(s: Float) { speed = s; player.playbackParameters = PlaybackParameters(s) }
     fun release() { player.removeListener(listener); player.release() }
 }
 
@@ -298,7 +298,7 @@ private fun PlayerCard(p: PlayerController, modifier: Modifier = Modifier) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(1.0f, 1.25f, 1.5f, 2.0f).forEach { s ->
-                    FilterChip(selected = p.speed == s, onClick = { p.setSpeed(s) }, label = { Text("${s}x") })
+                    FilterChip(selected = p.speed == s, onClick = { p.changeSpeed(s) }, label = { Text("${s}x") })
                 }
             }
         }
